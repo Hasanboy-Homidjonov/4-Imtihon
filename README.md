@@ -1,16 +1,35 @@
-# React + Vite
+# Blogify — Modern Full-Stack Integrated Blogging Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React blogging platform built from the Figma specification and fully integrated with the **Blogify REST API** (`https://blogify-oquvchi.vercel.app`).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Public Blog Experience**
+  - **Home (`/`)**: Hero showcase, platform highlights, and live **Latest Posts** (`GET /api/posts?limit=3`).
+  - **Explore Posts (`/posts`)**: Debounced live search, dynamic category tabs (`GET /api/categories`), and multi-page pagination (`GET /api/posts`).
+  - **Post Detail (`/posts/:id`)**: Rich Markdown article rendering, view counter, author/date metadata, and **Related Posts** (`GET /api/posts/:id`).
+- **Authentication & Route Protection**
+  - **Admin Login (`/login`)**: JWT authentication (`POST /api/auth/login`), persistent session storage, automatic `401` token-expiry logout, `ProtectedRoute` for `/admin/*`, and `GuestRoute` for `/login`.
+- **Admin Dashboard & Full CRUD**
+  - **Dashboard (`/admin`)**: Real-time statistics (`GET /api/stats`) + quick post management.
+  - **All Posts (`/admin/posts`)**: Search, category filter, `Published` / `Draft` admin status filter, pagination, edit, and delete (`DELETE /api/posts/:id`).
+  - **Create & Edit Post (`/admin/create`, `/admin/posts/:id/edit`)**: Full form supporting `POST /api/posts` and `PUT /api/posts/:id`, drag-and-drop/file image compression or URL input, and `Published` / `Draft` publishing workflow.
+- **Responsive Design**: Tailored layouts across Desktop (`1280px+`), Tablet (`768px–1100px`), and Mobile (`320px–767px`) with mobile navigation and slide-over admin sidebar drawer.
 
-## React Compiler
+## Admin Demo Credentials
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Login**: `admin`
+- **Password**: `admin123`
 
-## Expanding the ESLint configuration
+## Local Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+```
